@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+
+# Database (generated file, shouldn't be committed)
+database/learning_app.db
+
+# Editor/OS files
+.vscode/
+.idea/
+.DS_Store
