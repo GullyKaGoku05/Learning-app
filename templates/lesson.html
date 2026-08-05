@@ -1,0 +1,31 @@
+<!-- templates/lesson.html -->
+{% extends "base.html" %}
+{% block title %}Lesson - Lumen{% endblock %}
+
+{% block body %}
+{% include "_navbar.html" %}
+
+<div class="page-container">
+  <div class="lesson-breadcrumb">
+    <a href="/dashboard">&larr; Dashboard</a>
+    <span id="breadcrumb-position"></span>
+  </div>
+
+  <div class="card">
+    <h1 class="heading-font" id="lesson-title">Loading...</h1>
+    <div class="lesson-body" id="lesson-body"></div>
+
+    <div class="actions-row">
+      <a href="#" id="quiz-btn" class="btn btn-primary hidden" data-track="lesson-take-quiz-btn" style="width:auto;">Take the quiz</a>
+      <a href="#" id="next-btn" class="btn btn-secondary hidden" data-track="lesson-next-btn">Next lesson &rarr;</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- lesson_id is injected by Flask from the URL, e.g. /lesson/3 -->
+<script>const LESSON_ID = {{ lesson_id }};</script>
+<script src="{{ url_for('static', filename='js/auth-guard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/lesson.js') }}"></script>
+{% endblock %}

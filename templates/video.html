@@ -1,0 +1,30 @@
+<!-- templates/video.html -->
+{% extends "base.html" %}
+{% block title %}Video Lesson - Lumen{% endblock %}
+
+{% block body %}
+{% include "_navbar.html" %}
+
+<div class="page-container">
+  <div class="lesson-breadcrumb">
+    <a href="/dashboard">&larr; Dashboard</a>
+    <span id="breadcrumb-position"></span>
+  </div>
+
+  <div class="card">
+    <h1 class="heading-font" id="lesson-title">Loading...</h1>
+    <div id="video-container"></div>
+
+    <div class="actions-row">
+      <a href="#" id="quiz-btn" class="btn btn-primary hidden" data-track="video-take-quiz-btn" style="width:auto;">Take the quiz</a>
+      <a href="#" id="next-btn" class="btn btn-secondary hidden" data-track="video-next-btn">Next lesson &rarr;</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>const LESSON_ID = {{ lesson_id }};</script>
+<script src="{{ url_for('static', filename='js/auth-guard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/video.js') }}"></script>
+{% endblock %}
