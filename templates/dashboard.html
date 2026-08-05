@@ -1,0 +1,21 @@
+<!-- templates/dashboard.html -->
+{% extends "base.html" %}
+{% block title %}Dashboard - Lumen{% endblock %}
+
+{% block body %}
+{% include "_navbar.html" %}
+
+<div class="page-container">
+  <h1 class="heading-font">Your course</h1>
+  <p style="color: var(--ink-muted);">Work through the lessons in order below.</p>
+
+  <div id="rail-container" class="progress-rail" style="margin-top: 2rem;">
+    <p id="loading-text" style="color: var(--ink-muted);">Loading lessons...</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth-guard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
