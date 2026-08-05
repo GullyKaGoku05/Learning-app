@@ -1,0 +1,36 @@
+<!-- templates/register.html -->
+{% extends "base.html" %}
+{% block title %}Register - Lumen{% endblock %}
+
+{% block body %}
+<div class="center-screen">
+  <div class="card auth-card">
+    <h1 class="heading-font">Create your account</h1>
+    <p style="color: var(--ink-muted); margin-top: 0;">Start learning in a couple of minutes.</p>
+
+    <form id="register-form">
+      <label for="name">Full name</label>
+      <input type="text" id="name" required autocomplete="name">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required autocomplete="email">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required minlength="6" autocomplete="new-password">
+      <small style="color: var(--ink-muted); font-size: 0.8rem;">At least 6 characters.</small>
+
+      <button type="submit" class="btn-primary" data-track="register-submit-btn">Create account</button>
+    </form>
+
+    <div id="message-box" class="hidden"></div>
+
+    <p class="switch-link">
+      Already have an account? <a href="/login">Log in</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+{% endblock %}
