@@ -1,0 +1,32 @@
+<!-- templates/quiz.html -->
+{% extends "base.html" %}
+{% block title %}Quiz - Lumen{% endblock %}
+
+{% block body %}
+{% include "_navbar.html" %}
+
+<div class="page-container">
+  <div class="lesson-breadcrumb">
+    <a href="/lesson/{{ content_id }}">&larr; Back to lesson</a>
+  </div>
+
+  <div class="card">
+    <h1 class="heading-font">Quick check</h1>
+    <p style="color: var(--ink-muted);">Answer each question below. Your score isn't timed - take your time.</p>
+
+    <div id="quiz-container" style="margin-top: 1.5rem;">
+      <p style="color: var(--ink-muted);">Loading questions...</p>
+    </div>
+
+    <div class="actions-row">
+      <a href="/dashboard" class="btn btn-secondary" data-track="quiz-back-to-dashboard-btn">Back to dashboard</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>const CONTENT_ID = {{ content_id }};</script>
+<script src="{{ url_for('static', filename='js/auth-guard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}
